@@ -53,9 +53,10 @@ mkdir -p "$TARGET/agents"
 cp "$TMPDIR/repo/.opencode/agents/composer.md" "$TARGET/agents/composer.md"
 
 # Copy skills
-mkdir -p "$TARGET/skills"
-cp "$TMPDIR/repo/.opencode/skills/composer-delegation.md" "$TARGET/skills/"
-cp "$TMPDIR/repo/.opencode/skills/composer-harvest.md" "$TARGET/skills/"
+mkdir -p "$TARGET/skills/composer-delegation"
+mkdir -p "$TARGET/skills/composer-harvest"
+cp "$TMPDIR/repo/.opencode/skills/composer-delegation/SKILL.md" "$TARGET/skills/composer-delegation/SKILL.md"
+cp "$TMPDIR/repo/.opencode/skills/composer-harvest/SKILL.md" "$TARGET/skills/composer-harvest/SKILL.md"
 
 echo "✅ Installed:"
 echo "   $TARGET/agents/composer.md"

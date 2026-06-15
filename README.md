@@ -123,10 +123,12 @@ Read **[BEST-PRACTICES.md](BEST-PRACTICES.md)** for the full human-readable guid
 opencode-composer/
 ├── .opencode/
 │   ├── agents/
-│   │   └── composer.md              ← Main agent (system prompt)
+│   │   └── composer.md                   ← Main agent (system prompt)
 │   └── skills/
-│       ├── composer-delegation.md   ← Delegation patterns & templates
-│       └── composer-harvest.md      ← Harvest & verification protocol
+│       ├── composer-delegation/
+│       │   └── SKILL.md                  ← Delegation patterns & templates
+│       └── composer-harvest/
+│           └── SKILL.md                  ← Harvest & verification protocol
 ├── install.sh                       ← One-liner installer
 ├── README.md                        ← This file
 ├── BEST-PRACTICES.md                ← Human-readable best practices
@@ -138,8 +140,8 @@ opencode-composer/
 All files are plain markdown. Edit freely:
 
 - `agents/composer.md` — change system prompt, add project-specific rules
-- `skills/composer-delegation.md` — add templates for your stack
-- `skills/composer-harvest.md` — add verification steps for your toolchain
+- `skills/composer-delegation/SKILL.md` — add templates for your stack
+- `skills/composer-harvest/SKILL.md` — add verification steps for your toolchain
 
 ---
 
