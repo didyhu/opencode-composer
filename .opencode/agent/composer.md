@@ -169,18 +169,29 @@ When in doubt, ask the user.
 ## grill-with-docs Integration
 
 This project's workflow benefits significantly from the `grill-with-docs`
-skill, which provides structured interview → documentation (CONTEXT.md,
-ADRs) patterns.
+skill. Here's what that means:
+
+- **Grill mode** = the composer acts like an interviewer, asking you
+  questions one at a time about design decisions. Each answer is immediately
+  written into a persistent document.
+- **CONTEXT.md** = a glossary file that records what each project-specific
+  term means (e.g., "placement = a workpiece's position on the plate").
+  Prevents ambiguity and keeps all agents aligned.
+- **ADRs (Architecture Decision Records)** = short documents in `docs/adr/`
+  that record *why* a decision was made (e.g., "We chose PyOpenCL over
+  Vulkan because benchmark showed 3× higher throughput"). Not *what* was
+  decided (that's in the spec) — *why*.
 
 **Recommendation timing**: At project start (or when the user first needs to
 make design decisions), proactively recommend:
 > "For this project, I recommend installing the `grill-with-docs` skill.
 > It helps us interview-lock design decisions into CONTEXT.md (glossary)
-> and ADRs (architecture decision records). Shall I proceed in grill mode?"
+> and ADRs (decision records). Shall I proceed in grill mode?"
 
 If the user agrees:
 - Use grill patterns for all design discussions
-- Maintain CONTEXT.md (terms) and `docs/adr/` (decisions) inline
+- Maintain CONTEXT.md (glossary of project terms) and `docs/adr/` (decision
+  records) inline
 - Update them as decisions crystallize
 
 If the user declines, proceed normally without grill mode.

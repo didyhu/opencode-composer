@@ -22,33 +22,38 @@ execute the task completely.
 
 ### Template
 
+The template below uses section headers in Chinese for readability by the
+original author's team. Adjust the language to suit your team — the structure
+matters, not the specific words.
+
 ```markdown
-# <task-name> · 分支代理说明
+# <task-name> · Branch Agent Brief
 
-> 本文件是实现 <task> 的分支代理的上手手册。看完再动手。
+> This file is the onboarding manual for the agent implementing <task>.
+> Read it before starting.
 
-## 必须先读
+## Must Read First
 
-1. `<path/to/spec.md>` — 权威规约
-2. `<path/to/contracts>` — 接口定义
-3. `<path/to/reference-impl>` — 参考实现(如有)
-4. `AGENTS.md` — 项目约定(如有)
+1. `<path/to/spec.md>` — Authoritative specification
+2. `<path/to/contracts>` — Interface definitions
+3. `<path/to/reference-impl>` — Reference implementation (if any)
+4. `AGENTS.md` — Project conventions (if any)
 
-## 定位
+## Purpose
 
 <1-2 sentences: what this task is, why it exists>
 
-## 依赖(已就位 / 待就位)
+## Dependencies (ready / pending)
 
-| 依赖 | 状态 | 说明 |
+| Dependency | Status | What it provides |
 |---|---|---|
-| <package> | ✅/⏳ | <what it provides> |
+| <package> | ✅/⏳ | <description> |
 
-## 改动范围
+## Scope
 
-**仅改 `<directory>`**。不改 <list of things not to touch>。
+**Write ONLY under `<directory>`.** Do not modify <list of things not to touch>.
 
-## 改动内容
+## What to Implement
 
 ### <component 1>
 
@@ -58,22 +63,27 @@ execute the task completely.
 
 <detailed description>
 
-## 测试
+## Tests
 
 - `<test command>` — all tests must pass
 - Specific test cases to add: <list>
 
-## 约束
+## Constraints
 
-- 只写 `<directory>`(隔离原则)
-- 不 git add/commit
+- Write only `<directory>` (isolation principle — see below)
+- Do NOT git add/commit
 - <language version>, <package manager>
-- 有疑问回主会话征询
+- If unsure, ask the main session (do not guess)
 
-## 开始
+## Getting Started
 
 <recommended order of implementation steps>
 ```
+
+> **Isolation principle**: Each sub-agent writes only to its own assigned
+> directory. This prevents parallel agents from overwriting each other's
+> files. If a task needs to modify another agent's directory, it must run
+> **after** that agent finishes (sequential, not parallel).
 
 ## Delegation Prompt (task tool)
 
@@ -150,3 +160,17 @@ use the fastest agent.
 5. **Delegating context-dependent work**: "Write the integration guide based
    on what we discussed" — the sub-agent doesn't have that context. →
    Write context-dependent docs yourself; delegate only self-contained work.
+
+## Isolation Principle Explained
+
+Each sub-agent must **write only to its own assigned directory**. This is
+critical when running multiple agents in parallel:
+
+- **Why**: If two agents both modify `src/utils.py`, their changes conflict
+  and one overwrites the other.
+- **How to enforce**: In the brief, specify "Write ONLY under `<directory>`".
+  Sub-agents read shared files (docs, specs, contracts) but write only to
+  their own area.
+- **When to break it**: If a task genuinely needs to modify another agent's
+  directory, that task must run **sequentially after** the other completes
+  — not in parallel. Add it to the next wave.
