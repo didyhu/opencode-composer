@@ -49,18 +49,18 @@ echo ""
 echo "📦 Installing to: $TARGET"
 
 # Copy agent
-mkdir -p "$TARGET/agent"
-cp "$TMPDIR/repo/.opencode/agent/composer.md" "$TARGET/agent/composer.md"
+mkdir -p "$TARGET/agents"
+cp "$TMPDIR/repo/.opencode/agents/composer.md" "$TARGET/agents/composer.md"
 
 # Copy skills
-mkdir -p "$TARGET/skill"
-cp "$TMPDIR/repo/.opencode/skill/composer-delegation.md" "$TARGET/skill/"
-cp "$TMPDIR/repo/.opencode/skill/composer-harvest.md" "$TARGET/skill/"
+mkdir -p "$TARGET/skills"
+cp "$TMPDIR/repo/.opencode/skills/composer-delegation.md" "$TARGET/skills/"
+cp "$TMPDIR/repo/.opencode/skills/composer-harvest.md" "$TARGET/skills/"
 
 echo "✅ Installed:"
-echo "   $TARGET/agent/composer.md"
-echo "   $TARGET/skill/composer-delegation.md"
-echo "   $TARGET/skill/composer-harvest.md"
+echo "   $TARGET/agents/composer.md"
+echo "   $TARGET/skills/composer-delegation.md"
+echo "   $TARGET/skills/composer-harvest.md"
 
 # --- cleanup ---
 rm -rf "$TMPDIR"
