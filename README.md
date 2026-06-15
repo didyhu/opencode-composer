@@ -12,7 +12,7 @@
 
 ```bash
 # One-liner (recommended):
-curl -fsSL https://raw.githubusercontent.com/didyhu/opencode-composer/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/didyhu/opencode-composer/refs/heads/master/install.sh | bash
 ```
 
 The installer asks: global (`~/.config/opencode/`) or per-project (`./.opencode/`).
@@ -32,7 +32,7 @@ Paste this into any OpenCode session (Claude Code, Cursor, or any agent):
 
 ```
 Read and follow the installation guide for opencode-composer:
-https://raw.githubusercontent.com/didyhu/opencode-composer/main/README.md
+https://raw.githubusercontent.com/didyhu/opencode-composer/refs/heads/master/README.md
 ```
 
 The agent will download the files, install them, and configure the composer agent.

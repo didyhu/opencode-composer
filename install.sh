@@ -4,7 +4,7 @@
 set -euo pipefail
 
 REPO="didyhu/opencode-composer"
-BRANCH="main"
+BRANCH="master"
 TMPDIR="$(mktemp -d)"
 
 echo "🎵 opencode-composer installer"
